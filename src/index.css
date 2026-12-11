@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Default Blue CAD Palette (Light) */
+    --ui-accent: #2563eb;
+    --ui-accent-hover: #1d4ed8;
+    --ui-accent-soft: #eff6ff;
+    --ui-accent-text: #1d4ed8;
+    --ui-icon: #475569;
+    --ui-icon-colored: #2563eb;
+  }
+
+  .dark {
+    --ui-accent: #3b82f6;
+    --ui-accent-hover: #2563eb;
+    --ui-accent-soft: rgba(59, 130, 246, 0.16);
+    --ui-accent-text: #93c5fd;
+    --ui-icon: #cbd5e1;
+    --ui-icon-colored: #60a5fa;
+  }
+
+  /* Icon & Accent Color Palettes */
+  :root[data-icon-palette='blue'] {
+    --ui-accent: #2563eb;
+    --ui-accent-hover: #1d4ed8;
+    --ui-accent-soft: #eff6ff;
+    --ui-accent-text: #1d4ed8;
+    --ui-icon-colored: #2563eb;
+  }
+  .dark[data-icon-palette='blue'] {
+    --ui-accent: #3b82f6;
+    --ui-accent-hover: #2563eb;
+    --ui-accent-soft: rgba(59, 130, 246, 0.18);
+    --ui-accent-text: #93c5fd;
+    --ui-icon-colored: #60a5fa;
+  }
+
+  :root[data-icon-palette='emerald'] {
+    --ui-accent: #059669;
+    --ui-accent-hover: #047857;
+    --ui-accent-soft: #ecfdf5;
+    --ui-accent-text: #047857;
+    --ui-icon-colored: #059669;
+  }
+  .dark[data-icon-palette='emerald'] {
+    --ui-accent: #10b981;
+    --ui-accent-hover: #059669;
+    --ui-accent-soft: rgba(16, 185, 129, 0.18);
+    --ui-accent-text: #6ee7b7;
+    --ui-icon-colored: #34d399;
+  }
+
+  :root[data-icon-palette='amber'] {
+    --ui-accent: #d97706;
+    --ui-accent-hover: #b45309;
+    --ui-accent-soft: #fffbeb;
+    --ui-accent-text: #b45309;
+    --ui-icon-colored: #d97706;
+  }
+  .dark[data-icon-palette='amber'] {
+    --ui-accent: #f59e0b;
+    --ui-accent-hover: #d97706;
+    --ui-accent-soft: rgba(245, 158, 11, 0.18);
+    --ui-accent-text: #fcd34d;
+    --ui-icon-colored: #fbbf24;
+  }
+
+  :root[data-icon-palette='cyan'] {
+    --ui-accent: #0891b2;
+    --ui-accent-hover: #0e7490;
+    --ui-accent-soft: #ecfeff;
+    --ui-accent-text: #0e7490;
+    --ui-icon-colored: #0891b2;
+  }
+  .dark[data-icon-palette='cyan'] {
+    --ui-accent: #06b6d4;
+    --ui-accent-hover: #0891b2;
+    --ui-accent-soft: rgba(6, 182, 212, 0.18);
+    --ui-accent-text: #67e8f9;
+    --ui-icon-colored: #22d3ee;
+  }
+
+  :root[data-icon-palette='violet'] {
+    --ui-accent: #7c3aed;
+    --ui-accent-hover: #6d28d9;
+    --ui-accent-soft: #f5f3ff;
+    --ui-accent-text: #6d28d9;
+    --ui-icon-colored: #7c3aed;
+  }
+  .dark[data-icon-palette='violet'] {
+    --ui-accent: #8b5cf6;
+    --ui-accent-hover: #7c3aed;
+    --ui-accent-soft: rgba(139, 92, 246, 0.18);
+    --ui-accent-text: #c4b5fd;
+    --ui-icon-colored: #a78bfa;
+  }
+
+  :root[data-icon-palette='rose'] {
+    --ui-accent: #e11d48;
+    --ui-accent-hover: #be123c;
+    --ui-accent-soft: #fff1f2;
+    --ui-accent-text: #be123c;
+    --ui-icon-colored: #e11d48;
+  }
+  .dark[data-icon-palette='rose'] {
+    --ui-accent: #f43f5e;
+    --ui-accent-hover: #e11d48;
+    --ui-accent-soft: rgba(244, 63, 94, 0.18);
+    --ui-accent-text: #fda4af;
+    --ui-icon-colored: #fb7185;
+  }
+
+  :root[data-icon-palette='slate'] {
+    --ui-accent: #334155;
+    --ui-accent-hover: #1e293b;
+    --ui-accent-soft: #f1f5f9;
+    --ui-accent-text: #1e293b;
+    --ui-icon-colored: #334155;
+  }
+  .dark[data-icon-palette='slate'] {
+    --ui-accent: #64748b;
+    --ui-accent-hover: #475569;
+    --ui-accent-soft: rgba(148, 163, 184, 0.18);
+    --ui-accent-text: #e2e8f0;
+    --ui-icon-colored: #cbd5e1;
+  }
+
+  :root[data-icon-tint='all'] {
+    --ui-icon: var(--ui-icon-colored);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #f4f5f7;
+    color: #181b20;
+    overflow: hidden;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: #0e1117;
+    color: #f1f5f9;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean CAD scrollbar */
+.cad-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cad-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cad-scroll::-webkit-scrollbar-thumb {
+  background: #cbd2dc;
+  border-radius: 3px;
+}
+
+.cad-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9aa4b2;
+}
+
+.dark .cad-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark .cad-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

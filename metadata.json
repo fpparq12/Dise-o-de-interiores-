@@ -1,0 +1,6 @@
+{
+  "name": "ArchiSketch Studio 3D",
+  "description": "Estudio de modelado arquitectónico 3D estilo SketchUp con motor de inferencia, empujar/tirar, materiales PBR, planos de sección, sombras solares y acotación de precisión.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
